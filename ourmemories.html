@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Memories | Digital Love Story</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Inter:wght@200;300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#e5e2e1",
+                        "surface-container-high": "#2b2a2a",
+                        "on-secondary": "#2f2e43",
+                        "surface-container-highest": "#353434",
+                        "surface": "#141313",
+                        "on-secondary-fixed-variant": "#45455b",
+                        "inverse-primary": "#5f5e5e",
+                        "surface-dim": "#141313",
+                        "inverse-on-surface": "#313030",
+                        "on-secondary-container": "#b8b6d0",
+                        "on-error": "#690005",
+                        "on-tertiary": "#3c2f00",
+                        "tertiary": "#e9c349",
+                        "surface-container": "#201f1f",
+                        "surface-container-low": "#1c1b1b",
+                        "outline": "#8e9192",
+                        "surface-tint": "#c8c6c5",
+                        "on-error-container": "#ffdad6",
+                        "surface-variant": "#353434",
+                        "on-background": "#e5e2e1",
+                        "background": "#141313",
+                        "outline-variant": "#444748",
+                        "on-surface-variant": "#c4c7c7",
+                        "tertiary-container": "#181100",
+                        "on-primary-container": "#7e7d7d",
+                        "primary-fixed": "#e5e2e1",
+                        "on-tertiary-fixed": "#241a00",
+                        "error": "#ffb4ab",
+                        "primary-container": "#121212",
+                        "primary": "#c8c6c5",
+                        "on-primary-fixed-variant": "#474646",
+                        "secondary-fixed-dim": "#c6c4df",
+                        "secondary-container": "#47475d",
+                        "on-primary": "#313030",
+                        "tertiary-fixed": "#ffe088",
+                        "on-tertiary-container": "#987a00",
+                        "on-surface": "#e5e2e1",
+                        "error-container": "#93000a",
+                        "secondary-fixed": "#e2e0fc",
+                        "tertiary-fixed-dim": "#e9c349",
+                        "secondary": "#c6c4df",
+                        "surface-bright": "#3a3939",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary-fixed": "#1a1a2e",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-tertiary-fixed-variant": "#574500",
+                        "primary-fixed-dim": "#c8c6c5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "section-gap-mobile": "6rem",
+                        "section-gap-desktop": "12rem",
+                        "stack-sm": "0.5rem",
+                        "gutter": "2rem",
+                        "container-max": "1200px",
+                        "stack-md": "1.5rem",
+                        "stack-lg": "3rem"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Playfair Display"],
+                        "label-caps": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "400"}],
+                        "display-lg": ["84px", {"lineHeight": "1.0", "letterSpacing": "-0.04em", "fontWeight": "400"}],
+                        "headline-lg": ["56px", {"lineHeight": "1.1", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "300"}],
+                        "headline-sm": ["28px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.3em", "fontWeight": "600"}],
+                        "body-lg": ["20px", {"lineHeight": "1.7", "letterSpacing": "0.01em", "fontWeight": "300"}],
+                        "display-lg-mobile": ["52px", {"lineHeight": "1.1", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0e0e0e;
+            cursor: none;
+            overflow-x: hidden;
+        }
+        
+        .custom-cursor {
+            width: 8px;
+            height: 8px;
+            background: #e9c349;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.15s ease-out;
+        }
+        
+        .custom-cursor-ring {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(233, 195, 73, 0.3);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.25s ease-out, border-color 0.25s;
+        }
+
+        /* Vignette Effect */
+        .vignette-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 30;
+            background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.6) 100%);
+        }
+
+        .glass-button {
+            background: rgba(233, 195, 73, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(233, 195, 73, 0.4);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-button:hover {
+            background: rgba(233, 195, 73, 0.15);
+            border-color: rgba(233, 195, 73, 0.8);
+            box-shadow: 0 0 25px rgba(233, 195, 73, 0.15);
+        }
+
+        .storyboard-frame {
+            position: relative;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 0 20px rgba(233, 195, 73, 0.05), 0 10px 40px rgba(0, 0, 0, 0.5);
+            padding: 1rem;
+            transition: all 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        /* Zoom-and-Fade Animation */
+        .zoom-fade-entrance {
+            opacity: 0;
+            transform: scale(1.05) translateY(20px);
+            transition: opacity 1.5s cubic-bezier(0.2, 1, 0.3, 1), transform 1.5s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .zoom-fade-entrance.visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .floating-caption {
+            margin-top: 1.5rem;
+            opacity: 0.8;
+            transition: opacity 0.5s ease;
+        }
+
+        .storyboard-frame:hover .floating-caption {
+            opacity: 1;
+        }
+
+        .parallax-img {
+            transform: scale(1.1);
+            transition: transform 0.5s ease-out;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        #particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .divider-fade {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(233, 195, 73, 0.3) 50%, transparent 100%);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .accent-mark {
+            display: inline-block;
+            width: 24px;
+            height: 1px;
+            background-color: #e9c349;
+            margin-bottom: 6px;
+            margin-right: 12px;
+        }
+    </style>
+</head>
+<body class="text-on-surface font-body-md selection:bg-tertiary selection:text-on-tertiary">
+<!-- Animated Backgrounds -->
+<canvas id="bg-canvas"></canvas>
+<div id="particles-container"></div>
+<div class="vignette-overlay"></div>
+<!-- Custom Cursor -->
+<div class="custom-cursor hidden md:block" id="cursor"></div>
+<div class="custom-cursor-ring hidden md:block" id="cursor-ring"></div>
+<!-- Top App Bar -->
+<header class="flex justify-between items-center w-full px-8 md:px-16 py-6 max-w-[1200px] mx-auto fixed top-0 left-0 right-0 z-50 bg-transparent backdrop-blur-md border-b border-white/5">
+<div class="text-label-md font-label-caps tracking-[0.3em] uppercase text-on-surface">
+            Love
+        </div>
+<nav class="hidden md:flex gap-10">
+<a class="text-primary font-bold text-label-md font-label-caps tracking-widest uppercase transition-opacity hover:opacity-70" href="#">Gallery</a>
+<a class="text-on-surface-variant text-label-md font-label-caps tracking-widest uppercase hover:text-primary transition-colors duration-300" href="#">Story</a>
+<a class="text-on-surface-variant text-label-md font-label-caps tracking-widest uppercase hover:text-primary transition-colors duration-300" href="#">Future</a>
+</nav>
+<button class="text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<main class="pt-48 pb-stack-lg relative z-40">
+<!-- Hero Title Section -->
+<section class="max-w-container-max mx-auto px-6 md:px-16 mb-40 zoom-fade-entrance visible">
+<div class="flex flex-col items-center text-center">
+<span class="text-label-caps font-label-caps text-tertiary mb-6 tracking-[0.4em]">STORYBOARD</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-12 italic tracking-tighter">Memories</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mx-auto leading-relaxed font-light opacity-80">
+                    A cinematic sequence of moments that defined us. Each frame is a curated fragment of a larger narrative, preserved in the amber of time.
+                </p>
+<div class="mt-16 divider-fade w-48"></div>
+</div>
+</section>
+<!-- Cinematic Storyboard Gallery -->
+<section class="max-w-container-max mx-auto px-6 md:px-16 space-y-32 md:space-y-48">
+<!-- Frame 01: Hero Center -->
+<div class="flex flex-col items-center zoom-fade-entrance">
+<div class="storyboard-frame w-full max-w-4xl">
+<div class="relative aspect-[16/9] overflow-hidden rounded-sm">
+<img class="parallax-img w-full h-full object-cover" data-alt="Cinematic wide shot of a couple at sunset" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCG0qSY_NlJ1SriJGRgEol5SiKfXJDuWkHV6D9mDbF-8zUoNN2Tb98XWwJt148dTq-TPjOWLxZmzkQk3ohRwlsOy2nsK6Guu-KN5nUi4RJC1BjyH5VZPZHFazjSL6S5oVb10AXHwrD6pUjkNuqGM1LIo-zqceYWdDNGrX_ONDScc879xLM2pjTkiXQyCUWaCOieRJHs2lW1grorUWmsNxVAfunjoW2oTj7T0CcoLv__y8iz3jIX3ZDm0Rbj5D4OsMVNBg6k5lp-1-4K"/>
+</div>
+<div class="floating-caption text-center">
+<p class="font-label-caps text-label-caps tracking-widest text-tertiary"><span class="accent-mark"></span>SCENE I: THE GOLDEN HOUR</p>
+<p class="font-headline-sm italic text-on-surface-variant mt-3 text-xl md:text-2xl font-light tracking-wide">"The sunset we claimed as ours."</p>
+</div>
+</div>
+</div>
+<!-- Frame 02 & 03: Asymmetrical Split -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-16 md:gap-24 items-center">
+<div class="zoom-fade-entrance md:col-span-5 md:col-start-2">
+<div class="storyboard-frame">
+<div class="relative aspect-[4/5] overflow-hidden rounded-sm">
+<img class="parallax-img w-full h-full object-cover" data-alt="Hands intertwining" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOCBtz93iEyuW7fIDU5XvCw_3fAcZaM6BKBx_pGk2gwr6_Fu2cS9IbKlwJwfHHeHeQHH_tPcKvNsPhJFOWTHMMvu5WBTkyrfufoojGX40iP-hxzU5XVkL1SgI5hwPJRUpxhioCFifypaWaqYbH9l8UJ8dk8f9ax_56gz8eZGYq_k1g6p8fiDBQ2Qy0hCHa6451ODJHjhUGedsreXFYNoLm9nlFreACStjugYswNmskjYRD6-pEMntBm6BDDnldZpXprO5K1KQsHjoZ"/>
+</div>
+<div class="floating-caption">
+<p class="font-label-caps text-label-caps text-left text-tertiary"><span class="accent-mark"></span>SCENE II: TACTILE SILENCE</p>
+<p class="font-headline-sm italic text-on-surface-variant mt-2 text-lg md:text-xl font-light">Home is a gesture.</p>
+</div>
+</div>
+</div>
+<div class="zoom-fade-entrance md:col-span-4 md:col-start-8 md:mt-48">
+<div class="storyboard-frame">
+<div class="relative aspect-[3/4] overflow-hidden rounded-sm">
+<img class="parallax-img w-full h-full object-cover" data-alt="Dried flowers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsUY-90IF7sqx4U_sEuVC8VewsbNa51uHcOks45dPJ4pFfXHHCPset42XwK0aOgsxg9w4RrhO0oSEPuGOdVz3IoleqHp1HyqKpXaz3H99zcGMZyLtVHnEpI0zF2lQAQ3miOjg398YaLz0sDetUiIUD0mgiJFUKb8iXaOruY8i5OBNDw3px7TxD2XJNAbdmxJGV1MNPMgSEpgExoW29i3wcXKY03L83PXOR6hxgUJsJvLbXFxaEz9F_hLzIGv9du9TV2q2zogqqlwFx"/>
+</div>
+<div class="floating-caption">
+<p class="font-label-caps text-label-caps text-left text-tertiary"><span class="accent-mark"></span>SCENE III: PERSISTENCE</p>
+<p class="font-headline-sm italic text-on-surface-variant mt-2 text-lg md:text-xl font-light">The flowers that never faded.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Frame 04: Panoramic Break -->
+<div class="zoom-fade-entrance py-12">
+<div class="storyboard-frame overflow-hidden p-2">
+<div class="relative group cursor-pointer border-y border-white/5 py-8 overflow-hidden rounded-sm">
+<div class="absolute inset-0 bg-gradient-to-r from-background/80 via-transparent to-background/80 z-10 pointer-events-none transition-opacity duration-1000 group-hover:opacity-30"></div>
+<img class="w-full h-[400px] object-cover opacity-60 grayscale group-hover:grayscale-[20%] group-hover:opacity-90 group-hover:scale-105 transition-all duration-[2s]" data-alt="Panoramic road trip" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAMripWBtZZXoujZWhdJ2PIRJCaBt5hILKDYtW5maalIoyu1qqDAyDPCFHsqJqYgrYohPrFEDvqQwhoROEqj8oiO48k7-APnu-YydxvUM3s0XLI4zGo0QqoVBQJCsUpDVQvLt-yRd4KgexqpvyHIliSPWpYZDltXuOmhIv6v9VoYNR_ogiZpKbxcKSwyCkcThXPx91PMDyejLaM8ufxAL_ZrF4V54gNS1-E43lqWRQg073T0IWwYLN7H4pWZgxC3qcgcssBtaYc3a-"/>
+<div class="absolute inset-0 flex flex-col items-center justify-center z-20 text-center px-6">
+<span class="text-label-caps font-label-caps text-tertiary mb-4 tracking-widest"><span class="accent-mark"></span>CHAPTER IV</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg italic">Where we began to wander.</h2>
+<p class="max-w-xl font-body-md text-on-surface-variant mt-4 opacity-80">Every journey started with a single look.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Frame 05: Minimalist End -->
+<div class="flex justify-start md:justify-end zoom-fade-entrance md:pr-32">
+<div class="max-w-md w-full">
+<div class="storyboard-frame">
+<div class="relative aspect-square overflow-hidden rounded-sm">
+<img class="parallax-img w-full h-full object-cover" data-alt="Journal and pen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPH-zYGTWJ4CYcdXnbt2Pb1OFITiMvPGBS7ec4EpUx0TxzesqgW3WuDZFaAJwlDmMihhl9YuKf6P6V-g6HkGN83-HoEAin2diQXlMX2WPI4fgQ_NgtXzVA2XuzPDb0VwzaOkfmy1X9udqIDHu6SOgyUmC6_Iy7TMu6nrFmMtSV4_Irs6QI_YjS9mwPf5fQ_hP2ETyJ9cliCzTYHqgAw-kTCMw6Pb8FNkjXlnWXX34TJ-9_ku8wKl1oBiLqBxgLaXI9lBYGGC_-s1hD"/>
+</div>
+<div class="floating-caption text-right">
+<p class="font-label-caps text-label-caps tracking-[0.2em] text-tertiary"><span class="accent-mark"></span>FINAL ENTRY</p>
+<p class="font-headline-sm italic text-on-surface-variant mt-2 text-lg md:text-xl font-light">Words left on the page.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Call to Action -->
+<div class="pt-32 pb-12 zoom-fade-entrance text-center space-y-12">
+<h3 class="font-headline-md text-headline-md italic text-on-surface-variant/70 max-w-2xl mx-auto leading-relaxed tracking-wide">
+                    "It was never about the place. It was always about who stood beside me."
+                </h3>
+<div class="flex justify-center mt-16">
+<a class="glass-button px-12 py-5 rounded-full font-label-caps text-label-caps tracking-[0.3em] text-tertiary hover:text-white" href="#">
+                        VIEW ARCHIVE
+                    </a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Component -->
+<footer class="bg-transparent border-t border-white/10 py-24 mt-48 relative z-40">
+<div class="flex flex-col items-center gap-stack-md w-full px-8 md:px-16 max-w-container-max mx-auto">
+<div class="font-headline-sm text-headline-sm text-tertiary italic tracking-widest">Love</div>
+<div class="flex gap-8 md:gap-12 flex-wrap justify-center mt-6">
+<a class="text-on-surface-variant font-label-caps text-label-caps tracking-widest hover:text-tertiary transition-all" href="#">Our Story</a>
+<a class="text-tertiary font-bold font-label-caps text-label-caps tracking-widest" href="#">Gallery</a>
+<a class="text-on-surface-variant font-label-caps text-label-caps tracking-widest hover:text-tertiary transition-all" href="#">Letters</a>
+<a class="text-on-surface-variant font-label-caps text-label-caps tracking-widest hover:text-tertiary transition-all" href="#">Future</a>
+</div>
+<p class="text-on-surface-variant/40 text-label-caps font-label-caps tracking-widest mt-12">WITH LOVE, FOREVER. © 2024</p>
+</div>
+</footer>
+<!-- Scripts for Animations -->
+<script>
+        // --- Shader Background <webgl-shader src="{{DATA:ANIMATION:ANIMATION_14}}" class=""></webgl-shader> ---
+        const canvas = document.getElementById('bg-canvas');
+        const gl = canvas.getContext('webgl');
+
+        const vertexSource = `
+            attribute vec2 position;
+            varying vec2 v_texCoord;
+            void main() {
+                v_texCoord = position * 0.5 + 0.5;
+                v_texCoord.y = 1.0 - v_texCoord.y;
+                gl_Position = vec4(position, 0.0, 1.0);
+            }
+        `;
+
+        const fragmentSource = `
+            precision highp float;
+            uniform float u_time;
+            uniform vec2 u_resolution;
+            uniform vec2 u_mouse;
+            varying vec2 v_texCoord;
+
+            void main() {
+                vec2 uv = v_texCoord;
+                vec2 mouseNorm = u_mouse / u_resolution;
+                float noise = sin(uv.x * 3.0 + u_time * 0.2) * cos(uv.y * 2.0 - u_time * 0.3);
+                noise += sin(uv.y * 5.0 + u_time * 0.4) * 0.5;
+                vec3 color1 = vec3(0.05, 0.05, 0.07);
+                vec3 color2 = vec3(0.08, 0.08, 0.08);
+                vec3 accent = vec3(0.2, 0.15, 0.1);
+                float dist = length(uv - mouseNorm);
+                float glow = smoothstep(0.4, 0.0, dist) * 0.15;
+                vec3 finalColor = mix(color1, color2, noise * 0.5 + 0.5);
+                finalColor += accent * noise * 0.1;
+                finalColor += accent * glow;
+                gl_FragColor = vec4(finalColor, 1.0);
+            }
+        `;
+
+        function createShader(gl, type, source) {
+            const shader = gl.createShader(type);
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            return shader;
+        }
+
+        const program = gl.createProgram();
+        gl.attachShader(program, createShader(gl, gl.VERTEX_SHADER, vertexSource));
+        gl.attachShader(program, createShader(gl, gl.FRAGMENT_SHADER, fragmentSource));
+        gl.linkProgram(program);
+        gl.useProgram(program);
+
+        const buffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+
+        const posAttr = gl.getAttribLocation(program, "position");
+        gl.enableVertexAttribArray(posAttr);
+        gl.vertexAttribPointer(posAttr, 2, gl.FLOAT, false, 0, 0);
+
+        const timeLoc = gl.getUniformLocation(program, "u_time");
+        const resLoc = gl.getUniformLocation(program, "u_resolution");
+        const mouseLoc = gl.getUniformLocation(program, "u_mouse");
+
+        let mousePos = { x: 0, y: 0 };
+        document.addEventListener('mousemove', e => {
+            mousePos.x = e.clientX;
+            mousePos.y = e.clientY;
+        });
+
+        function renderBG(time) {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            gl.viewport(0, 0, canvas.width, canvas.height);
+            gl.uniform1f(timeLoc, time * 0.001);
+            gl.uniform2f(resLoc, canvas.width, canvas.height);
+            gl.uniform2f(mouseLoc, mousePos.x, mousePos.y);
+            gl.drawArrays(gl.TRIANGLES, 0, 6);
+            requestAnimationFrame(renderBG);
+        }
+        requestAnimationFrame(renderBG);
+
+        // --- 3D Particles <threejs-scene src="{{DATA:ANIMATION:ANIMATION_15}}" class=""></threejs-scene> ---
+        const container = document.getElementById('particles-container');
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(width, height);
+        container.appendChild(renderer.domElement);
+        const particlesCount = 200;
+        const positions = new Float32Array(particlesCount * 3);
+        const velocities = new Float32Array(particlesCount);
+        for (let i = 0; i < particlesCount; i++) {
+            positions[i * 3] = (Math.random() - 0.5) * 10;
+            positions[i * 3 + 1] = (Math.random() - 0.5) * 10;
+            positions[i * 3 + 2] = (Math.random() - 0.5) * 10;
+            velocities[i] = Math.random() * 0.005 + 0.002;
+        }
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const material = new THREE.PointsMaterial({ color: 0xfff4e0, size: 0.02, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending });
+        const points = new THREE.Points(geometry, material);
+        scene.add(points);
+        camera.position.z = 5;
+        const animateParticles = () => {
+            requestAnimationFrame(animateParticles);
+            const posArray = geometry.attributes.position.array;
+            for (let i = 0; i < particlesCount; i++) {
+                posArray[i * 3 + 1] += velocities[i];
+                if (posArray[i * 3 + 1] > 5) posArray[i * 3 + 1] = -5;
+                posArray[i * 3] += Math.sin(Date.now() * 0.001 + i) * 0.001;
+            }
+            geometry.attributes.position.needsUpdate = true;
+            points.rotation.y += 0.0005;
+            renderer.render(scene, camera);
+        };
+        animateParticles();
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // --- Custom Cursor Logic ---
+        const cursor = document.getElementById('cursor');
+        const cursorRing = document.getElementById('cursor-ring');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            setTimeout(() => {
+                cursorRing.style.left = (e.clientX - 16) + 'px';
+                cursorRing.style.top = (e.clientY - 16) + 'px';
+            }, 50);
+        });
+        const interactiveElements = document.querySelectorAll('a, button, .storyboard-frame');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursorRing.style.transform = 'scale(1.8)';
+                cursorRing.style.borderColor = 'rgba(233, 195, 73, 0.8)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursorRing.style.transform = 'scale(1)';
+                cursorRing.style.borderColor = 'rgba(233, 195, 73, 0.3)';
+            });
+        });
+
+        // --- Scroll Reveal Logic ---
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -100px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.zoom-fade-entrance').forEach(section => {
+            observer.observe(section);
+        });
+
+        // --- Parallax Effect ---
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            document.querySelectorAll('.parallax-img').forEach(img => {
+                const rect = img.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    const yPos = (rect.top / window.innerHeight - 0.5) * -10;
+                    img.style.transform = `scale(1.1) translateY(${yPos}%)`;
+                }
+            });
+        });
+    </script>
+</body></html>

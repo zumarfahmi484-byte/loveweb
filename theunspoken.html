@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>For Cia | The Unspoken Things</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&amp;family=Inter:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#e5e2e1",
+                    "surface-container-high": "#2b2a2a",
+                    "on-secondary": "#2f2e43",
+                    "surface-container-highest": "#353434",
+                    "surface": "#141313",
+                    "on-secondary-fixed-variant": "#45455b",
+                    "inverse-primary": "#5f5e5e",
+                    "surface-dim": "#141313",
+                    "inverse-on-surface": "#313030",
+                    "on-secondary-container": "#b8b6d0",
+                    "on-error": "#690005",
+                    "on-tertiary": "#3c2f00",
+                    "tertiary": "#e9c349",
+                    "surface-container": "#201f1f",
+                    "surface-container-low": "#1c1b1b",
+                    "outline": "#8e9192",
+                    "surface-tint": "#c8c6c5",
+                    "on-error-container": "#ffdad6",
+                    "surface-variant": "#353434",
+                    "on-background": "#e5e2e1",
+                    "background": "#141313",
+                    "outline-variant": "#444748",
+                    "on-surface-variant": "#c4c7c7",
+                    "tertiary-container": "#181100",
+                    "on-primary-container": "#7e7d7d",
+                    "primary-fixed": "#e5e2e1",
+                    "on-tertiary-fixed": "#241a00",
+                    "error": "#ffb4ab",
+                    "primary-container": "#121212",
+                    "primary": "#c8c6c5",
+                    "on-primary-fixed-variant": "#474646",
+                    "secondary-fixed-dim": "#c6c4df",
+                    "secondary-container": "#47475d",
+                    "on-primary": "#313030",
+                    "tertiary-fixed": "#ffe088",
+                    "on-tertiary-container": "#987a00",
+                    "on-surface": "#e5e2e1",
+                    "error-container": "#93000a",
+                    "secondary-fixed": "#e2e0fc",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "secondary": "#c6c4df",
+                    "surface-bright": "#3a3939",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-secondary-fixed": "#1a1a2e",
+                    "on-primary-fixed": "#1c1b1b",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "primary-fixed-dim": "#c8c6c5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "section-gap-mobile": "6rem",
+                    "section-gap-desktop": "12rem",
+                    "stack-sm": "0.5rem",
+                    "gutter": "2rem",
+                    "container-max": "1200px",
+                    "stack-md": "1.5rem",
+                    "stack-lg": "3rem"
+            },
+            "fontFamily": {
+                    "headline-md": ["Playfair Display"],
+                    "display-lg": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "body-md": ["Inter"],
+                    "headline-sm": ["Playfair Display"],
+                    "label-caps": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg-mobile": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "400"}],
+                    "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                    "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "300"}],
+                    "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.2em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.7", "letterSpacing": "0.01em", "fontWeight": "300"}],
+                    "display-lg-mobile": ["44px", {"lineHeight": "1.1", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0e0e0e;
+            cursor: none;
+            overflow-x: hidden;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        #particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .glass-card {
+            background: rgba(20, 19, 19, 0.2);
+            backdrop-filter: blur(60px);
+            -webkit-backdrop-filter: blur(60px);
+            border: 0.5px solid rgba(233, 195, 73, 0.25);
+            transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(233, 195, 73, 0.5);
+            background: rgba(20, 19, 19, 0.35);
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 30px rgba(233, 195, 73, 0.08);
+        }
+
+        .custom-cursor {
+            width: 8px;
+            height: 8px;
+            background: #e9c349;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+        }
+
+        .cursor-ring {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(233, 195, 73, 0.3);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease;
+        }
+
+        .glow-text {
+            text-shadow: 0 0 25px rgba(233, 195, 73, 0.3);
+        }
+
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(20px);
+            letter-spacing: 0.3em;
+            transition: opacity 1.5s cubic-bezier(0.19, 1, 0.22, 1), 
+                        transform 1.5s cubic-bezier(0.19, 1, 0.22, 1),
+                        letter-spacing 1.5s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .is-visible .reveal-text {
+            opacity: 1;
+            transform: translateY(0);
+            letter-spacing: normal;
+        }
+
+        .is-visible .reveal-text-caps {
+            opacity: 1;
+            transform: translateY(0);
+            letter-spacing: 0.4em;
+        }
+
+        .divider-fade {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, #e9c349 50%, transparent 100%);
+            opacity: 0.15;
+        }
+
+        .stats-number {
+            background: linear-gradient(180deg, #e9c349 0%, #c8c6c5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .luxury-button {
+            position: relative;
+            padding: 1.5rem 3.5rem;
+            color: #e5e2e1;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            overflow: hidden;
+            border: 1px solid rgba(233, 195, 73, 0.2);
+            transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+            border-radius: 0.125rem;
+        }
+
+        .luxury-button:hover {
+            color: #141313;
+            border-color: #e9c349;
+        }
+
+        .luxury-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #e9c349;
+            transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+            z-index: -1;
+        }
+
+        .luxury-button:hover::before {
+            transform: translateX(100%);
+        }
+
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.8s cubic-bezier(0.19, 1, 0.22, 1), transform 1.8s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .quote-punctuation {
+            font-family: "Playfair Display", serif;
+            color: #e9c349;
+            opacity: 0.4;
+            font-size: 1.2em;
+            vertical-align: text-bottom;
+        }
+        
+        @keyframes pulse-heart {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.15); opacity: 0.8; text-shadow: 0 0 35px rgba(233, 195, 73, 0.6); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .pulse-animation {
+            animation: pulse-heart 2.5s infinite ease-in-out;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body class="selection:bg-tertiary/30 selection:text-tertiary">
+<!-- Background Animation Layers -->
+<canvas id="bg-canvas"></canvas>
+<div id="particles-container"></div>
+<!-- Custom Cursor -->
+<div class="custom-cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+<!-- Navigation Shell -->
+<header class="flex justify-between items-center w-full px-10 py-8 max-w-[1400px] mx-auto fixed top-0 left-0 right-0 z-50 bg-transparent backdrop-blur-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary text-xl" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="text-label-caps font-bold tracking-[0.4em] uppercase text-on-surface">Legacy</span>
+</div>
+<nav class="hidden md:flex gap-12">
+<a class="text-on-surface-variant hover:text-tertiary transition-colors duration-500 text-[10px] uppercase tracking-[0.3em]" href="#">Chronicle</a>
+<a class="text-tertiary text-[10px] uppercase tracking-[0.3em] font-bold" href="#">Moments</a>
+<a class="text-on-surface-variant hover:text-tertiary transition-colors duration-500 text-[10px] uppercase tracking-[0.3em]" href="#">Presence</a>
+</nav>
+<button class="material-symbols-outlined text-on-surface hover:text-tertiary transition-colors">menu</button>
+</header>
+<main class="relative">
+<!-- Section 04: The Unspoken Things -->
+<section class="min-h-screen flex flex-col justify-center px-6 py-section-gap-desktop" id="unspoken">
+<div class="max-w-[1200px] mx-auto w-full">
+<div class="text-center mb-32 fade-in-section">
+<span class="reveal-text reveal-text-caps text-label-caps text-tertiary mb-6 block uppercase tracking-[0.5em] text-[10px]">Movement IV</span>
+<h2 class="reveal-text font-headline-lg text-4xl md:text-6xl text-on-surface mb-8 italic">The Unspoken Things</h2>
+<div class="w-12 h-[1px] bg-tertiary/20 mx-auto mb-10"></div>
+<p class="reveal-text font-body-lg text-body-lg text-on-surface-variant/80 max-w-2xl mx-auto leading-relaxed">
+                    The silent echoes of a heart that found its resonance. Hard to utter, yet always woven into the fabric of us.
+                </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16">
+<!-- Card 1 -->
+<div class="glass-card p-16 flex flex-col justify-center items-center text-center min-h-[500px] fade-in-section" style="transition-delay: 0.2s;">
+<svg class="text-tertiary/40 mb-16 w-8 h-8" fill="none" stroke="currentColor" stroke-width="0.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<p class="font-headline-md text-3xl text-on-surface leading-loose font-light my-8">
+<span class="quote-punctuation">"</span>Thank you for staying.<span class="quote-punctuation">"</span>
+</p>
+<div class="mt-16 w-12 h-[0.5px] bg-tertiary/40"></div>
+</div>
+<!-- Card 2 -->
+<div class="glass-card p-16 flex flex-col justify-center items-center text-center min-h-[500px] fade-in-section" style="transition-delay: 0.4s;">
+<svg class="text-tertiary/40 mb-16 w-8 h-8" fill="none" stroke="currentColor" stroke-width="0.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<p class="font-headline-md text-3xl text-on-surface leading-loose font-light my-8">
+<span class="quote-punctuation">"</span>Thank you for understanding the parts I cannot voice.<span class="quote-punctuation">"</span>
+</p>
+<div class="mt-16 w-12 h-[0.5px] bg-tertiary/40"></div>
+</div>
+<!-- Card 3 -->
+<div class="glass-card p-16 flex flex-col justify-center items-center text-center min-h-[500px] fade-in-section" style="transition-delay: 0.6s;">
+<svg class="text-tertiary/40 mb-16 w-8 h-8" fill="none" stroke="currentColor" stroke-width="0.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15.042 21.672L13.684 16.6m0 0l-2.51 2.225.569-9.47 5.227 7.917-3.286-.672zM12 2.25V4.5m5.834.166l-1.591 1.591M20.25 10.5H18M7.757 14.743l-1.59 1.59M6 10.5H3.75m4.007-4.243l-1.59-1.59" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<p class="font-headline-md text-3xl text-on-surface leading-loose font-light my-8">
+<span class="quote-punctuation">"</span>Thank you for becoming my infinite chapter.<span class="quote-punctuation">"</span>
+</p>
+<div class="mt-16 w-12 h-[0.5px] bg-tertiary/40"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Refined Divider -->
+<div class="max-w-xl mx-auto divider-fade my-24"></div>
+<!-- Section 05: Time Together Stats -->
+<section class="min-h-screen flex flex-col justify-center py-section-gap-desktop relative" id="stats">
+<div class="max-w-[1400px] mx-auto w-full px-10 md:px-20">
+<div class="flex flex-col md:flex-row items-center justify-between gap-32">
+<div class="w-full md:w-1/3 fade-in-section">
+<span class="reveal-text reveal-text-caps text-label-caps text-tertiary mb-6 block uppercase tracking-[0.5em] text-[10px]">Continuity V</span>
+<h2 class="reveal-text font-headline-lg text-4xl md:text-6xl text-on-surface mb-10 italic">Time Together</h2>
+<p class="reveal-text font-body-md text-body-md text-on-surface-variant/70 leading-loose mb-16">
+                        More than chronological progression, these markers signify the depth of our synchronization. A testament to shared space and breath.
+                    </p>
+<a class="inline-flex items-center gap-6 group" href="#">
+<div class="w-14 h-14 rounded-full border border-tertiary/20 flex items-center justify-center group-hover:border-tertiary group-hover:bg-tertiary/5 transition-all duration-700">
+<span class="material-symbols-outlined text-sm text-tertiary">history</span>
+</div>
+<span class="text-[10px] font-label-caps text-on-surface uppercase tracking-[0.4em] opacity-60 group-hover:opacity-100 transition-opacity duration-500">View Timeline</span>
+</a>
+</div>
+<div class="w-full md:w-2/3 grid grid-cols-1 sm:grid-cols-3 gap-20">
+<!-- Stat 1 -->
+<div class="fade-in-section flex flex-col" style="transition-delay: 0.3s;">
+<svg class="text-tertiary/30 mb-8 w-6 h-6" fill="none" stroke="currentColor" stroke-width="1" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="font-display-lg text-7xl md:text-8xl stats-number block mb-6 glow-text counter" data-target="294">0</span>
+<span class="font-label-caps text-on-surface-variant/50 uppercase tracking-[0.4em] text-[10px]">Days Elapsed</span>
+<div class="mt-10 w-full h-[0.5px] bg-outline-variant/20"></div>
+</div>
+<!-- Stat 2 -->
+<div class="fade-in-section flex flex-col" style="transition-delay: 0.5s;">
+<svg class="text-tertiary/30 mb-8 w-6 h-6" fill="none" stroke="currentColor" stroke-width="1" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="font-display-lg text-7xl md:text-8xl stats-number block mb-6 glow-text counter" data-target="9">0</span>
+<span class="font-label-caps text-on-surface-variant/50 uppercase tracking-[0.4em] text-[10px]">Full Moons</span>
+<div class="mt-10 w-full h-[0.5px] bg-outline-variant/20"></div>
+</div>
+<!-- Stat 3 -->
+<div class="fade-in-section flex flex-col" style="transition-delay: 0.7s;">
+<svg class="text-tertiary/30 mb-8 w-6 h-6" fill="none" stroke="currentColor" stroke-width="1" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="font-display-lg text-7xl md:text-8xl stats-number block mb-6 glow-text pulse-animation">∞</span>
+<span class="font-label-caps text-on-surface-variant/50 uppercase tracking-[0.4em] text-[10px]">Infinite Beats</span>
+<div class="mt-10 w-full h-[0.5px] bg-outline-variant/20"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Luxury Cinematic Call to Action -->
+<section class="py-section-gap-desktop text-center">
+<div class="fade-in-section">
+<button class="luxury-button">
+                Keep Reading Our Story
+            </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="flex flex-col items-center gap-10 w-full px-10 max-w-[1400px] mx-auto py-24 border-t border-on-surface-variant/10">
+<div class="font-headline-sm text-2xl text-secondary italic tracking-wider opacity-80">With love, forever.</div>
+<nav class="flex flex-wrap justify-center gap-12">
+<a class="text-on-surface-variant/50 hover:text-tertiary transition-all text-[10px] uppercase tracking-[0.3em]" href="#">Archive</a>
+<a class="text-on-surface-variant/50 hover:text-tertiary transition-all text-[10px] uppercase tracking-[0.3em]" href="#">Vision</a>
+<a class="text-on-surface-variant/50 hover:text-tertiary transition-all text-[10px] uppercase tracking-[0.3em]" href="#">Vows</a>
+<a class="text-on-surface-variant/50 hover:text-tertiary transition-all text-[10px] uppercase tracking-[0.3em]" href="#">Beyond</a>
+</nav>
+<p class="text-on-surface-variant/20 text-[9px] uppercase tracking-[0.5em] mt-8">© MMXXIV LOVE LEGACY</p>
+</footer>
+<script>
+    // 1. Background Shader Logic
+    const canvas = document.getElementById('bg-canvas');
+    const gl = canvas.getContext('webgl');
+
+    const vertexShaderSrc = `
+        attribute vec2 position;
+        varying vec2 v_texCoord;
+        void main() {
+            v_texCoord = position * 0.5 + 0.5;
+            gl_Position = vec4(position, 0.0, 1.0);
+        }
+    `;
+
+    const fragmentShaderSrc = `
+        precision highp float;
+        uniform float u_time;
+        uniform vec2 u_resolution;
+        uniform vec2 u_mouse;
+        varying vec2 v_texCoord;
+
+        void main() {
+            vec2 uv = v_texCoord;
+            vec2 mouseNorm = u_mouse / u_resolution;
+            
+            float noise = sin(uv.x * 3.0 + u_time * 0.2) * cos(uv.y * 2.0 - u_time * 0.3);
+            noise += sin(uv.y * 5.0 + u_time * 0.4) * 0.5;
+            
+            vec3 color1 = vec3(0.04, 0.04, 0.06); 
+            vec3 color2 = vec3(0.06, 0.06, 0.06); 
+            vec3 accent = vec3(0.15, 0.12, 0.08);  
+            
+            float dist = length(uv - mouseNorm);
+            float glow = smoothstep(0.4, 0.0, dist) * 0.12;
+            
+            vec3 finalColor = mix(color1, color2, noise * 0.5 + 0.5);
+            finalColor += accent * noise * 0.05;
+            finalColor += accent * glow;
+            
+            gl_FragColor = vec4(finalColor, 1.0);
+        }
+    `;
+
+    function createShader(gl, type, source) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        return shader;
+    }
+
+    const program = gl.createProgram();
+    gl.attachShader(program, createShader(gl, gl.VERTEX_SHADER, vertexShaderSrc));
+    gl.attachShader(program, createShader(gl, gl.FRAGMENT_SHADER, fragmentShaderSrc));
+    gl.linkProgram(program);
+    gl.useProgram(program);
+
+    const positionBuffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+
+    const positionLocation = gl.getAttribLocation(program, 'position');
+    gl.enableVertexAttribArray(positionLocation);
+    gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+    const timeLoc = gl.getUniformLocation(program, 'u_time');
+    const resLoc = gl.getUniformLocation(program, 'u_resolution');
+    const mouseLoc = gl.getUniformLocation(program, 'u_mouse');
+
+    let mouseX = 0, mouseY = 0;
+    window.addEventListener('mousemove', e => {
+        mouseX = e.clientX;
+        mouseY = window.innerHeight - e.clientY;
+    });
+
+    function renderShader(time) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.uniform1f(timeLoc, time * 0.001);
+        gl.uniform2f(resLoc, canvas.width, canvas.height);
+        gl.uniform2f(mouseLoc, mouseX, mouseY);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+        requestAnimationFrame(renderShader);
+    }
+    requestAnimationFrame(renderShader);
+
+    // 2. 3D Particles Logic
+    const initParticles = () => {
+        const container = document.getElementById('particles-container');
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        const particlesCount = 300;
+        const positions = new Float32Array(particlesCount * 3);
+        const velocities = new Float32Array(particlesCount);
+
+        for (let i = 0; i < particlesCount; i++) {
+            positions[i * 3] = (Math.random() - 0.5) * 15;
+            positions[i * 3 + 1] = (Math.random() - 0.5) * 15;
+            positions[i * 3 + 2] = (Math.random() - 0.5) * 10;
+            velocities[i] = Math.random() * 0.004 + 0.001;
+        }
+
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+        const material = new THREE.PointsMaterial({
+            color: 0xe9c349,
+            size: 0.015,
+            transparent: true,
+            opacity: 0.4,
+            blending: THREE.AdditiveBlending
+        });
+
+        const points = new THREE.Points(geometry, material);
+        scene.add(points);
+        camera.position.z = 5;
+
+        const animateParticles = () => {
+            requestAnimationFrame(animateParticles);
+            const pos = geometry.attributes.position.array;
+            for (let i = 0; i < particlesCount; i++) {
+                pos[i * 3 + 1] += velocities[i];
+                if (pos[i * 3 + 1] > 7.5) pos[i * 3 + 1] = -7.5;
+                pos[i * 3] += Math.sin(Date.now() * 0.0005 + i) * 0.001;
+            }
+            geometry.attributes.position.needsUpdate = true;
+            points.rotation.y += 0.0002;
+            renderer.render(scene, camera);
+        };
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        animateParticles();
+    };
+    initParticles();
+
+    // 3. Stats Count-up Animation
+    // Define easing function
+    const easeOutExpo = (x) => {
+        return x === 1 ? 1 : 1 - Math.pow(2, -10 * x);
+    };
+
+    const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const target = entry.target;
+                const end = parseInt(target.getAttribute('data-target'));
+                if (isNaN(end)) return;
+                
+                let start = 0;
+                const duration = 3000; // Increased duration for sophistication
+                const startTime = performance.now();
+
+                const update = (now) => {
+                    const elapsed = now - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    
+                    // Use expo easing for a more refined slow-down at the end
+                    const easedProgress = easeOutExpo(progress);
+                    
+                    const current = Math.floor(easedProgress * end);
+                    target.textContent = current;
+                    
+                    if (progress < 1) {
+                        requestAnimationFrame(update);
+                    } else {
+                        target.textContent = end;
+                    }
+                };
+                requestAnimationFrame(update);
+                statsObserver.unobserve(target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.counter').forEach(stat => {
+        stat.textContent = '0'; // Ensure it starts at 0
+        statsObserver.observe(stat);
+    });
+
+    // 4. Custom Cursor and Hover Effects
+    const cursor = document.getElementById('cursor');
+    const cursorRing = document.getElementById('cursor-ring');
+    
+    document.addEventListener('mousemove', (e) => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+        
+        setTimeout(() => {
+            cursorRing.style.left = (e.clientX - 20) + 'px';
+            cursorRing.style.top = (e.clientY - 20) + 'px';
+        }, 50);
+    });
+
+    document.querySelectorAll('a, button, .glass-card, .luxury-button').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            cursorRing.style.width = '80px';
+            cursorRing.style.height = '80px';
+            cursorRing.style.borderColor = 'rgba(233, 195, 73, 0.6)';
+            cursorRing.style.backgroundColor = 'rgba(233, 195, 73, 0.03)';
+        });
+        el.addEventListener('mouseleave', () => {
+            cursorRing.style.width = '40px';
+            cursorRing.style.height = '40px';
+            cursorRing.style.borderColor = 'rgba(233, 195, 73, 0.3)';
+            cursorRing.style.backgroundColor = 'transparent';
+        });
+    });
+
+    // 5. General Scroll Animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
+
+    document.querySelectorAll('.fade-in-section').forEach(section => {
+        observer.observe(section);
+    });
+</script>
+</body></html>

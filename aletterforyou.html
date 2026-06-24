@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>For Cia | A Letter &amp; The Future</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;family=Inter:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#e5e2e1",
+                    "surface-container-high": "#2b2a2a",
+                    "on-secondary": "#2f2e43",
+                    "surface-container-highest": "#353434",
+                    "surface": "#141313",
+                    "on-secondary-fixed-variant": "#45455b",
+                    "inverse-primary": "#5f5e5e",
+                    "surface-dim": "#141313",
+                    "inverse-on-surface": "#313030",
+                    "on-secondary-container": "#b8b6d0",
+                    "on-error": "#690005",
+                    "on-tertiary": "#3c2f00",
+                    "tertiary": "#e9c349",
+                    "surface-container": "#201f1f",
+                    "surface-container-low": "#1c1b1b",
+                    "outline": "#8e9192",
+                    "surface-tint": "#c8c6c5",
+                    "on-error-container": "#ffdad6",
+                    "surface-variant": "#353434",
+                    "on-background": "#e5e2e1",
+                    "background": "#141313",
+                    "outline-variant": "#444748",
+                    "on-surface-variant": "#c4c7c7",
+                    "tertiary-container": "#181100",
+                    "on-primary-container": "#7e7d7d",
+                    "primary-fixed": "#e5e2e1",
+                    "on-tertiary-fixed": "#241a00",
+                    "error": "#ffb4ab",
+                    "primary-container": "#121212",
+                    "primary": "#c8c6c5",
+                    "on-primary-fixed-variant": "#474646",
+                    "secondary-fixed-dim": "#c6c4df",
+                    "secondary-container": "#47475d",
+                    "on-primary": "#313030",
+                    "tertiary-fixed": "#ffe088",
+                    "on-tertiary-container": "#987a00",
+                    "on-surface": "#e5e2e1",
+                    "error-container": "#93000a",
+                    "secondary-fixed": "#e2e0fc",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "secondary": "#c6c4df",
+                    "surface-bright": "#3a3939",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-secondary-fixed": "#1a1a2e",
+                    "on-primary-fixed": "#1c1b1b",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "primary-fixed-dim": "#c8c6c5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "section-gap-mobile": "6rem",
+                    "section-gap-desktop": "12rem",
+                    "stack-sm": "0.5rem",
+                    "gutter": "2rem",
+                    "container-max": "1200px",
+                    "stack-md": "1.5rem",
+                    "stack-lg": "3rem"
+            },
+            "fontFamily": {
+                    "headline-md": ["Playfair Display"],
+                    "display-lg": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "body-md": ["Inter"],
+                    "headline-sm": ["Playfair Display"],
+                    "label-caps": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "signature": ["Dancing Script"]
+            },
+            "fontSize": {
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "400"}],
+                    "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                    "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "300"}],
+                    "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.2em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.7", "letterSpacing": "0.01em", "fontWeight": "300"}],
+                    "display-lg-mobile": ["44px", {"lineHeight": "1.1", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #141313;
+            color: #e5e2e1;
+            scroll-behavior: smooth;
+            cursor: none;
+        }
+        .custom-cursor {
+            width: 8px;
+            height: 8px;
+            background: #ffe088;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease-out;
+        }
+        .custom-cursor-ring {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255, 224, 136, 0.3);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.2s ease-out, border 0.3s ease;
+        }
+        .envelope-wrapper {
+            perspective: 1500px;
+            position: relative;
+        }
+        .envelope-flap {
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            height: 55%;
+            background: linear-gradient(135deg, rgba(35, 34, 34, 1) 0%, rgba(20, 19, 19, 1) 100%);
+            border: 1px solid rgba(233, 195, 73, 0.2);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top;
+            transition: transform 1.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 1.5s ease 0.5s;
+            z-index: 20;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .letter-paper {
+            background: linear-gradient(135deg, rgba(28, 27, 27, 0.9) 0%, rgba(20, 19, 19, 0.95) 100%);
+            box-shadow: 0 10px 50px rgba(0,0,0,0.8);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s, transform 2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s;
+        }
+        .envelope-wrapper.open .letter-paper {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .letter-paper::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("https://www.transparenttextures.com/patterns/pinstriped-suit.png");
+            opacity: 0.08;
+            pointer-events: none;
+        }
+        .glass-panel {
+            background: rgba(26, 26, 46, 0.4);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(233, 195, 73, 0.1);
+        }
+        .reveal-text span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-text.visible span {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .signature-reveal {
+            opacity: 0;
+            filter: blur(10px);
+            transition: opacity 3s ease, filter 4s ease;
+        }
+        .signature-reveal.visible {
+            opacity: 0.7;
+            filter: blur(0);
+        }
+        @keyframes golden-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(233, 195, 73, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(233, 195, 73, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(233, 195, 73, 0); }
+        }
+        .golden-pulse {
+            animation: golden-pulse 2s infinite;
+        }
+        .luxury-button {
+            background: linear-gradient(90deg, #141313, #2b2a2a);
+            border: 1px solid rgba(233, 195, 73, 0.3);
+            transition: all 0.5s ease;
+        }
+        .luxury-button:hover {
+            border-color: #e9c349;
+            box-shadow: 0 0 40px rgba(233, 195, 73, 0.3);
+            transform: translateY(-2px);
+            animation: none; /* Stop pulsing on hover */
+        }
+        .fading-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(200, 198, 197, 0.3) 50%, transparent 100%);
+        }
+        .quote-glow {
+            position: relative;
+        }
+        .quote-glow::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(233, 195, 73, 0.08) 0%, transparent 70%);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+        .quote-glow.visible::after {
+            opacity: 1;
+        }
+        #canvas-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            transition: filter 2s ease;
+        }
+        #three-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .portal-image-container {
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 0 40px rgba(0,0,0,0.8), 0 20px 80px rgba(0,0,0,0.8);
+        }
+        .portal-image-container::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            box-shadow: inset 0 0 30px rgba(20, 19, 19, 1);
+            pointer-events: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="selection:bg-tertiary selection:text-on-tertiary">
+<div class="custom-cursor" id="cursor"></div>
+<div class="custom-cursor-ring" id="cursor-ring"></div>
+<header class="flex justify-between items-center w-full px-6 py-6 max-w-container-max mx-auto fixed top-0 z-50 bg-transparent backdrop-blur-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="text-label-caps font-label-caps tracking-widest uppercase text-on-surface">LOVE</span>
+</div>
+<div class="flex items-center gap-8">
+<nav class="hidden md:flex gap-8">
+<a class="text-on-surface-variant font-body-md hover:text-primary transition-colors text-sm" href="#">OUR STORY</a>
+<a class="text-on-surface-variant font-body-md hover:text-primary transition-colors text-sm" href="#">GALLERY</a>
+<a class="text-primary font-semibold font-body-md text-sm border-b border-primary/40 pb-1" href="#">LETTERS</a>
+</nav>
+<span class="material-symbols-outlined text-on-surface cursor-pointer">menu</span>
+</div>
+</header>
+<main class="overflow-x-hidden relative">
+<!-- Dynamic Background -->
+<canvas id="canvas-bg"></canvas>
+<!-- Section 06: A Letter For You (Dramatic Finale Start) -->
+<section class="min-h-screen pt-section-gap-desktop pb-section-gap-desktop px-4 md:px-20 relative flex flex-col items-center justify-center" id="letter">
+<div id="three-container"></div>
+<div class="max-w-4xl w-full mb-20 text-center" data-aos="fade-up">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6 tracking-tight">A Letter For You</h2>
+<p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto italic opacity-80">The words I carry, finally finding their way to you.</p>
+</div>
+<div class="envelope-wrapper w-full max-w-3xl" id="envelope-wrapper">
+<div class="envelope-flap"></div>
+<div class="letter-paper w-full p-10 md:p-20 rounded-xl border border-outline-variant/10 relative group" id="main-letter">
+<div class="absolute top-0 right-0 p-10">
+<div class="w-14 h-14 rounded-full border border-tertiary/20 flex items-center justify-center text-tertiary font-headline-md italic opacity-40">Z</div>
+</div>
+<article class="space-y-10 font-body-lg text-on-surface-variant/90 leading-relaxed tracking-wide text-lg relative z-10">
+<p class="reveal-text"><span>Cia,</span></p>
+<p class="reveal-text"><span>If I am ever asked where peace feels most familiar, I suspect my answer will somehow lead back to you. You have a way of making the simplest days feel like something beautiful. You see the parts of me I don't always show, and somehow, you choose to stay anyway.</span></p>
+<p class="reveal-text"><span>Thank you for being my calm in the middle of chaos, my reason to keep going, and my favorite part of every single day. The way you look at the world inspires me to be better, to love deeper, and to notice the small magic hidden in the mundane.</span></p>
+<p class="reveal-text"><span>Every letter I write seems insufficient, yet I find myself wanting to fill pages with the quiet gratitude I feel when I'm beside you. You aren't just a part of my story; you are the reason the story is worth telling.</span></p>
+<div class="pt-16 text-right font-signature text-5xl text-tertiary signature-reveal" id="signature">
+<span>— Zumar</span>
+</div>
+</article>
+<div class="mt-20 flex justify-center relative z-10">
+<button class="luxury-button golden-pulse group relative px-12 py-5 rounded-full text-tertiary font-label-caps overflow-hidden transition-all">
+<span class="relative z-10 flex items-center gap-3 tracking-[0.2em] group-hover:text-on-tertiary transition-colors">
+                                SHARE THE LOVE <span class="material-symbols-outlined text-sm">send</span>
+</span>
+<div class="absolute inset-0 bg-tertiary scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-700"></div>
+</button>
+</div>
+</div>
+</div>
+<div class="fading-divider w-full max-w-xl mt-stack-lg opacity-30"></div>
+</section>
+<!-- Section 07: The Future -->
+<section class="min-h-screen relative flex items-center justify-center overflow-hidden py-section-gap-desktop" id="future">
+<div class="container mx-auto px-4 z-10 grid md:grid-cols-2 gap-16 items-center max-w-container-max">
+<div class="order-2 md:order-1" data-aos="fade-right">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-tertiary mb-8">The Future</h2>
+<p class="font-body-lg text-on-surface mb-10 max-w-md leading-relaxed text-lg font-light">
+                        I do not know how far this road will take us. I only know that every version of tomorrow feels brighter with you in it. We are building a library of moments, and I cannot wait to see which chapters we write next.
+                    </p>
+<div class="flex gap-10">
+<div class="flex flex-col">
+<span class="text-tertiary font-headline-md">2024</span>
+<span class="text-label-caps text-on-surface-variant text-[10px]">THE START</span>
+</div>
+<div class="w-px h-16 bg-outline-variant/20"></div>
+<div class="flex flex-col">
+<span class="text-tertiary font-headline-md">∞</span>
+<span class="text-label-caps text-on-surface-variant text-[10px]">THE VISION</span>
+</div>
+</div>
+</div>
+<div class="order-1 md:order-2 flex justify-center" data-aos="zoom-in">
+<div class="relative w-80 h-80 md:w-[450px] md:h-[450px]">
+<div class="absolute inset-0 rounded-full border border-tertiary/10 animate-[pulse_4s_infinite]"></div>
+<div class="absolute inset-8 rounded-full border border-outline-variant/5"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="portal-image-container w-64 h-64 md:w-[350px] md:h-[350px]">
+<img class="w-full h-full object-cover scale-110 hover:scale-125 transition-transform duration-[2000ms] ease-out border-2 border-surface-container/50 grayscale-[20%] hover:grayscale-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlZ8jQsMSi7Eo5FbzF-QjL5UF47fYlqNcJ5tybQzZf-rwzZLMmQPoMDl2D6dNL6A6X1B2h0231iSodzfybAFwoD4GKji-MYkfboSFkErEVuVFzFbsBEAfqVdDGX8CI6CnOancQOW5JBmFkpnQPGJ_qRMuiC7QQrPMm3aOBfitaOKxGr2FIGYgUIO_6VkrwTAo7bE-aDGljU1jXFiy3d7h2mqqbd2gzcuSDNyyoWk9rh3C1KPRPR82mCIGa2vYh8TKQsB0e-mjtN60v"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final Scene (Closing) -->
+<section class="h-screen flex flex-col items-center justify-center text-center px-4 relative bg-transparent overflow-hidden" id="finale-section">
+<div class="space-y-16 max-w-4xl quote-glow" id="ending-quote">
+<h3 class="font-display-lg text-display-lg-mobile md:text-display-lg italic text-on-surface leading-[1.2] tracking-tight">
+                    "In a lifetime of passing moments, you became one I wished would stay."
+                </h3>
+<div class="flex flex-col items-center gap-8">
+<div class="fading-divider w-40 opacity-40"></div>
+<span class="font-signature text-3xl text-on-surface-variant tracking-widest opacity-60">— Zumar</span>
+<div class="mt-4 transition-transform hover:scale-125 duration-1000">
+<span class="material-symbols-outlined text-6xl text-tertiary animate-pulse opacity-80" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+</div>
+</div>
+<div class="absolute bottom-16 text-label-caps text-on-surface-variant tracking-[0.6em] opacity-30 text-[10px]">
+                FOREVER IS A JOURNEY WE JUST STARTED
+            </div>
+</section>
+</main>
+<footer class="w-full px-6 py-12 bg-background/50 backdrop-blur-md border-t border-white/5">
+<div class="max-w-container-max mx-auto flex flex-col items-center gap-12">
+<div class="flex gap-10 text-label-caps font-medium text-on-surface-variant/60 text-[10px] tracking-[0.3em]">
+<a class="hover:text-tertiary transition-colors" href="#">STORY</a>
+<a class="hover:text-tertiary transition-colors" href="#">GALLERY</a>
+<a class="hover:text-tertiary transition-colors underline underline-offset-8 decoration-tertiary/30" href="#">LETTERS</a>
+<a class="hover:text-tertiary transition-colors" href="#">FUTURE</a>
+</div>
+<div class="text-[10px] font-body-md text-on-surface-variant/30 tracking-widest">
+            © 2024 • MADE WITH LOVE
+        </div>
+</div>
+</footer>
+<script>
+        // --- Background Shader Animation ---
+        const canvas = document.getElementById('canvas-bg');
+        const gl = canvas.getContext('webgl');
+        
+        const vertexSource = `
+            attribute vec2 position;
+            varying vec2 v_texCoord;
+            void main() {
+                v_texCoord = position * 0.5 + 0.5;
+                v_texCoord.y = 1.0 - v_texCoord.y;
+                gl_Position = vec4(position, 0.0, 1.0);
+            }
+        `;
+        
+        const fragmentSource = `
+            precision highp float;
+            uniform float u_time;
+            uniform vec2 u_resolution;
+            uniform vec2 u_mouse;
+            uniform float u_scrollProgress; // 0 to 1 mapping towards the end
+            varying vec2 v_texCoord;
+
+            // Random function for stars
+            float random(vec2 st) {
+                return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+            }
+
+            void main() {
+                vec2 uv = v_texCoord;
+                vec2 mouseNorm = u_mouse / u_resolution;
+                
+                float noise = sin(uv.x * 3.0 + u_time * 0.2) * cos(uv.y * 2.0 - u_time * 0.3);
+                noise += sin(uv.y * 5.0 + u_time * 0.4) * 0.5;
+                
+                vec3 color1 = vec3(0.05, 0.05, 0.07);
+                vec3 color2 = vec3(0.08, 0.08, 0.08);
+                vec3 spaceColor = vec3(0.01, 0.02, 0.05); // Deep space color
+                vec3 accent = vec3(0.2, 0.15, 0.1);
+                
+                float dist = length(uv - mouseNorm);
+                float glow = smoothstep(0.4, 0.0, dist) * 0.15;
+                
+                // Base background mix
+                vec3 baseFinal = mix(color1, color2, noise * 0.5 + 0.5);
+                baseFinal += accent * noise * 0.1;
+                baseFinal += accent * glow;
+
+                // Starry night effect
+                float starValue = random(uv * 500.0);
+                float star = smoothstep(0.995, 1.0, starValue) * (sin(u_time * 2.0 + starValue * 10.0) * 0.5 + 0.5);
+                vec3 starColor = vec3(1.0, 0.9, 0.8) * star * u_scrollProgress;
+                
+                vec3 spaceFinal = mix(spaceColor, vec3(0.0), noise * 0.2) + starColor;
+
+                // Transition based on scroll
+                vec3 finalColor = mix(baseFinal, spaceFinal, u_scrollProgress);
+                
+                gl_FragColor = vec4(finalColor, 1.0);
+            }
+        `;
+
+        function createShader(gl, type, source) {
+            const shader = gl.createShader(type);
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            return shader;
+        }
+
+        const program = gl.createProgram();
+        gl.attachShader(program, createShader(gl, gl.VERTEX_SHADER, vertexSource));
+        gl.attachShader(program, createShader(gl, gl.FRAGMENT_SHADER, fragmentSource));
+        gl.linkProgram(program);
+        gl.useProgram(program);
+
+        const posBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+        const posAttrib = gl.getAttribLocation(program, 'position');
+        gl.enableVertexAttribArray(posAttrib);
+        gl.vertexAttribPointer(posAttrib, 2, gl.FLOAT, false, 0, 0);
+
+        const timeLoc = gl.getUniformLocation(program, 'u_time');
+        const resLoc = gl.getUniformLocation(program, 'u_resolution');
+        const mouseLoc = gl.getUniformLocation(program, 'u_mouse');
+        const scrollProgLoc = gl.getUniformLocation(program, 'u_scrollProgress');
+
+        let mouseX = 0, mouseY = 0;
+        window.addEventListener('mousemove', e => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        let scrollProgress = 0;
+        window.addEventListener('scroll', () => {
+            const finaleSection = document.getElementById('finale-section');
+            if(finaleSection) {
+                const rect = finaleSection.getBoundingClientRect();
+                const windowHeight = window.innerHeight;
+                // Calculate how much of the finale section is visible
+                let progress = 1 - (rect.top / windowHeight);
+                progress = Math.max(0, Math.min(1, progress * 1.5)); // Scale up effect slightly
+                scrollProgress = progress;
+            }
+        });
+
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            gl.viewport(0, 0, canvas.width, canvas.height);
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        function renderShader(time) {
+            gl.uniform1f(timeLoc, time * 0.001);
+            gl.uniform2f(resLoc, canvas.width, canvas.height);
+            gl.uniform2f(mouseLoc, mouseX, canvas.height - mouseY);
+            
+            // Interpolate scroll progress for smooth transition
+            const currentScroll = gl.getUniform(program, scrollProgLoc) || 0;
+            const smoothScroll = currentScroll + (scrollProgress - currentScroll) * 0.05;
+            gl.uniform1f(scrollProgLoc, smoothScroll);
+
+            gl.drawArrays(gl.TRIANGLES, 0, 6);
+            requestAnimationFrame(renderShader);
+        }
+        requestAnimationFrame(renderShader);
+
+        // --- 3D Particles ---
+        const initThree = () => {
+            const container = document.getElementById('three-container');
+            const width = container.clientWidth || window.innerWidth;
+            const height = container.clientHeight || window.innerHeight;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            const particlesCount = 200;
+            const positions = new Float32Array(particlesCount * 3);
+            const velocities = new Float32Array(particlesCount);
+
+            for (let i = 0; i < particlesCount; i++) {
+                positions[i * 3] = (Math.random() - 0.5) * 10;
+                positions[i * 3 + 1] = (Math.random() - 0.5) * 10;
+                positions[i * 3 + 2] = (Math.random() - 0.5) * 10;
+                velocities[i] = Math.random() * 0.005 + 0.002;
+            }
+
+            const geometry = new THREE.BufferGeometry();
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+            const material = new THREE.PointsMaterial({
+                color: 0xfff4e0,
+                size: 0.02,
+                transparent: true,
+                opacity: 0.4,
+                blending: THREE.AdditiveBlending
+            });
+
+            const points = new THREE.Points(geometry, material);
+            scene.add(points);
+
+            camera.position.z = 5;
+
+            const animate = () => {
+                requestAnimationFrame(animate);
+                const positions = geometry.attributes.position.array;
+                for (let i = 0; i < particlesCount; i++) {
+                    positions[i * 3 + 1] += velocities[i];
+                    if (positions[i * 3 + 1] > 5) positions[i * 3 + 1] = -5;
+                    positions[i * 3] += Math.sin(Date.now() * 0.001 + i) * 0.0005;
+                }
+                geometry.attributes.position.needsUpdate = true;
+                points.rotation.y += 0.0003;
+                renderer.render(scene, camera);
+            };
+
+            window.addEventListener('resize', () => {
+                const newWidth = window.innerWidth;
+                const newHeight = window.innerHeight;
+                camera.aspect = newWidth / newHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(newWidth, newHeight);
+            });
+
+            animate();
+        };
+        initThree();
+
+        // --- Interactivity & Reveal Animations ---
+        const cursor = document.getElementById('cursor');
+        const cursorRing = document.getElementById('cursor-ring');
+        
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+            cursor.style.transform = `translate(${x - 4}px, ${y - 4}px)`;
+            cursorRing.style.transform = `translate(${x - 20}px, ${y - 20}px)`;
+        });
+
+        const observerOptions = { threshold: 0.2 };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (entry.target.id === 'envelope-wrapper') {
+                        entry.target.classList.add('open');
+                    } else if (entry.target.classList.contains('reveal-text')) {
+                        // Delay text reveal slightly until envelope opens
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                            const spans = entry.target.querySelectorAll('span');
+                            spans.forEach((span, i) => {
+                                span.style.transitionDelay = `${i * 150}ms`;
+                            });
+                            // If it's the last reveal-text, show signature after a delay
+                            if (entry.target.nextElementSibling?.id === 'signature') {
+                                setTimeout(() => {
+                                    document.getElementById('signature').classList.add('visible');
+                                }, 3000);
+                            }
+                        }, 800);
+                    } else if (entry.target.id === 'ending-quote') {
+                        entry.target.classList.add('visible');
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-text, #envelope-wrapper, #ending-quote').forEach(el => revealObserver.observe(el));
+
+        const interactiveElements = document.querySelectorAll('a, button, .material-symbols-outlined');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursorRing.style.transform += ' scale(1.5)';
+                cursorRing.style.background = 'rgba(255, 224, 136, 0.1)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursorRing.style.transform = cursorRing.style.transform.replace(' scale(1.5)', '');
+                cursorRing.style.background = 'transparent';
+            });
+        });
+    </script>
+</body></html>
